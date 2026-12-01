@@ -6,6 +6,8 @@ products:
   - id: 245oe8zmuebemjah
     manufacturer: Tonepie
     model: T1Pro
+  # Unbranded variant sold as "Smart Litter Box_S", same data model
+  - id: bwmljga5hrw93osa
 entities:
   # Controls (Primary Actions)
   # Initiates immediate cleaning cycle
@@ -181,6 +183,21 @@ entities:
         range:
           min: 0
           max: 5
+  # Weight at which cleaning stops for safety (400-1500 g)
+  - entity: number
+    name: Weight threshold
+    icon: "mdi:weight-gram"
+    category: config
+    class: weight
+    dps:
+      - id: 121
+        type: integer
+        optional: true
+        name: value
+        unit: g
+        range:
+          min: 400
+          max: 1500
   # Diagnostic Tools and Sensors
   # Resets the weight sensor calibration
   - entity: button
@@ -239,6 +256,7 @@ entities:
     dps:
       - id: 7
         type: integer
+        optional: true
         name: sensor
         unit: visits
   # Status Monitoring
